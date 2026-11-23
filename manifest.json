@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "AdSorted — Meta Ads Intelligence & Swipefile",
   "short_name": "AdSorted",
-  "version": "1.1.0",
-  "description": "Local Meta Ads Library intelligence, 3D rotating earth orbital capture, winning ad detector, bulk media downloader, and swipefile exporter for performance marketers.",
+  "version": "1.2.0",
+  "description": "Local Meta Ads Library intelligence, 3D rotating earth orbital capture, multi-language extractor, winning ad detector, bulk media downloader, and swipefile exporter for performance marketers.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -31,7 +31,8 @@
   "host_permissions": [
     "https://*.facebook.com/ads/library/*",
     "https://facebook.com/ads/library/*",
-    "https://*.fbcdn.net/*"
+    "https://*.fbcdn.net/*",
+    "https://*.cdninstagram.com/*"
   ],
   "content_scripts": [
     {
@@ -49,17 +50,17 @@
         "https://facebook.com/ads/library/*"
       ],
       "js": ["content-scripts/content.js"],
-      "css": ["content-scripts/floating-pill.css"],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
-        "content-scripts/inject.js",
+        "content-scripts/*",
         "icons/*",
         "dashboard/*",
-        "lib/*"
+        "lib/*",
+        "assets/*"
       ],
       "matches": [
         "https://*.facebook.com/*",

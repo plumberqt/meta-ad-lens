@@ -6,9 +6,13 @@
 
 ---
 
-## 🌍 New in v1.1.0: 3D Earth Orbital Capture & Live Dispersion
+## 🌍 New in v1.2.0: Multi-Language Agnostic Engine & Bezier Flying Physics
 
-> **Modeled directly on the iconic rotating pile animation from IG sorted: Ads pop into a live 3D rotating Earth orbit, spinning smoothly around a glowing core. Click '✨ Finish & Sort Piles' to watch cards disperse and organize into categorized shelves.**
+> **Full alignment with IG sorted architecture: 100% language-agnostic ad extraction (zero reliance on English strings like "Library ID:"), sleek Shadow DOM `<saved-sorted-panel>` floating widget with natural human auto-scroll, and quadratic Bezier curve flight trajectories for sorting.**
+
+- **Language-Agnostic Extraction**: Works across English, Spanish, French, Hindi, German, Portuguese, etc.
+- **Shadow DOM Panel**: Fixed bottom-left with live tabular count, glowing status dot, and organic auto-scroller.
+- **Curved Bezier Dispersion**: When clicking *'✨ Finish & Sort Piles'*, cards fly along arched Bezier curves directly into the sorted intelligence shelves!
 
 ![3D Earth Orbit Demo](./assets/orbital-earth-demo.gif)
 
