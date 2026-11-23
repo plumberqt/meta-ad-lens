@@ -95,6 +95,12 @@
         <option value="brand-asc">Advertiser Name (A-Z)</option>
       </select>
 
+      <!-- View Switcher (Grid vs 3D Earth Orbit) -->
+      <div style="display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 8px; border: 1px solid var(--border);">
+        <button class="btn" id="view-mode-grid" style="padding: 4px 10px; font-size: 12px; background: var(--surface); border: 0; font-weight: 600;">⊞ Grid</button>
+        <button class="btn" id="view-mode-orbit" style="padding: 4px 10px; font-size: 12px; background: transparent; border: 0;">🌍 3D Orbit</button>
+      </div>
+
       <button class="btn" id="btn-sync-storage" title="Sync newly scraped ads from background">
         <span>🔄 Refresh</span>
       </button>
@@ -124,6 +130,19 @@
 
       <!-- Grid of Cards -->
       <div class="ads-grid" id="ads-grid" style="display: none;"></div>
+
+      <!-- 3D Earth Orbit Container (IG sorted pile-spin aesthetic) -->
+      <div id="orbit-view-container" style="display: none; height: 560px; position: relative;">
+        <div style="position: absolute; top: 16px; left: 16px; z-index: 10; display: flex; gap: 10px; align-items: center;">
+          <span style="font-size: 13px; font-weight: 600; color: var(--text);">🌍 3D Earth Orbital Capture</span>
+          <span style="font-size: 12px; color: var(--text-2);">(Drag to rotate Earth globe • Hover/Click to inspect)</span>
+        </div>
+        <div style="position: absolute; top: 16px; right: 16px; z-index: 10;">
+          <button class="btn btn-primary" id="btn-finish-and-sort">
+            <span>✨ Finish & Sort Piles</span>
+          </button>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -228,6 +247,7 @@
   <script src="../lib/xlsx.min.js"></script>
   <script src="../lib/jszip.min.js"></script>
   <script src="../lib/db.js"></script>
+  <script src="../lib/orbital-sphere.js"></script>
   <script src="../lib/exporters.js"></script>
   <script src="../lib/gdrive-sync.js"></script>
   <script src="dashboard.js"></script>

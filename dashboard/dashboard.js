@@ -7,6 +7,8 @@
   let allAds = [];
   let filteredAds = [];
   let currentInspectedAd = null;
+  let orbitalInstance = null;
+  let currentViewMode = 'grid'; // 'grid' | 'orbit'
 
   // DOM Elements
   const elTotalAds = document.getElementById('metric-total-ads');
@@ -175,6 +177,11 @@
 
   // Render Cards Grid
   function renderGrid() {
+    if (currentViewMode === 'orbit') {
+      if (orbitalInstance) orbitalInstance.setAds(filteredAds);
+      return;
+    }
+
     if (filteredAds.length === 0) {
       elAdsGrid.style.display = 'none';
       elEmptyState.style.display = 'block';
@@ -317,6 +324,60 @@
     elDrawerDownload.addEventListener('click', () => {
       if (currentInspectedAd) quickDownloadAd(currentInspectedAd);
     });
+
+    // View Switchers
+    const btnGrid = document.getElementById('view-mode-grid');
+    const btnOrbit = document.getElementById('view-mode-orbit');
+    const containerOrbit = document.getElementById('orbit-view-container');
+    const btnFinishSort = document.getElementById('btn-finish-and-sort');
+
+    btnGrid.addEventListener('click', () => {
+      currentViewMode = 'grid';
+      btnGrid.style.background = 'var(--surface)';
+      btnGrid.style.fontWeight = '600';
+      btnOrbit.style.background = 'transparent';
+      btnOrbit.style.fontWeight = 'normal';
+      containerOrbit.style.display = 'none';
+      if (orbitalInstance) orbitalInstance.stopSpin();
+      renderGrid();
+    });
+
+    btnOrbit.addEventListener('click', () => {
+      if (filteredAds.length === 0) {
+        alert('Please collect or load ads first to view 3D Earth orbit.');
+        return;
+      }
+      currentViewMode = 'orbit';
+      btnOrbit.style.background = 'var(--surface)';
+      btnOrbit.style.fontWeight = '600';
+      btnGrid.style.background = 'transparent';
+      btnGrid.style.fontWeight = 'normal';
+      elAdsGrid.style.display = 'none';
+      elEmptyState.style.display = 'none';
+      containerOrbit.style.display = 'block';
+
+      if (!orbitalInstance) {
+        orbitalInstance = new OrbitalSphere(containerOrbit, {
+          radius: 190,
+          tileSize: 68,
+          onTileClick: (ad) => openDrawer(ad)
+        });
+      }
+      orbitalInstance.setAds(filteredAds);
+    });
+
+    if (btnFinishSort) {
+      btnFinishSort.addEventListener('click', () => {
+        if (!orbitalInstance) return;
+        btnFinishSort.disabled = true;
+        btnFinishSort.textContent = '✨ Sorting...';
+        orbitalInstance.flyToSort(() => {
+          btnFinishSort.disabled = false;
+          btnFinishSort.textContent = '✨ Finish & Sort Piles';
+          btnGrid.click(); // switch back to sorted grid
+        });
+      });
+    }
 
     // Refresh
     elBtnSyncStorage.addEventListener('click', async () => {

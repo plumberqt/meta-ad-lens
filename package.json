@@ -1,6 +1,6 @@
 {
   "name": "meta-ad-lens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Local Meta Ads Library Intelligence & Swipefile Exporter for Performance Marketers",
   "main": "background/service-worker.js",
   "scripts": {
