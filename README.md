@@ -6,6 +6,14 @@
 
 ---
 
+## 🌍 New in v1.1.0: 3D Earth Orbital Capture & Live Dispersion
+
+> **Modeled directly on the iconic rotating pile animation from IG sorted: Ads pop into a live 3D rotating Earth orbit, spinning smoothly around a glowing core. Click '✨ Finish & Sort Piles' to watch cards disperse and organize into categorized shelves.**
+
+![3D Earth Orbit Demo](./assets/orbital-earth-demo.gif)
+
+---
+
 ## 📑 Table of Contents
 1. [Core Mission & Problem Statement](#-the-core-mission--problem-statement)
 2. [Competitive Audit: 15 Extensions Analyzed & Reverse-Engineered](#-competitive-audit-15-extensions-analyzed--reverse-engineered)
