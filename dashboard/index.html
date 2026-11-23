@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdSorted — Meta Ads Library Intelligence</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="icon" type="image/png" href="../icons/icon-32.png">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <h1 class="brand-title">
+          <span class="brand-dot"></span>
+          AdSorted
+        </h1>
+        <span class="brand-tagline">Meta Ads Library Intelligence</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn" id="btn-gdrive-settings" title="Configure Google Drive Sync">
+          <span>☁ Google Drive</span>
+        </button>
+        <button class="btn" id="btn-visual-report" title="Generate Client-Ready Printable PDF Pitch Deck">
+          <span>📑 Visual Report</span>
+        </button>
+        <button class="btn" id="btn-export-csv" title="Export Raw CSV">
+          <span>📄 CSV</span>
+        </button>
+        <button class="btn" id="btn-bulk-zip" title="Bulk Download All HD Videos & Images">
+          <span>📦 Media ZIP</span>
+        </button>
+        <button class="btn btn-primary" id="btn-export-excel" title="Download Formatted Excel Workbook with Hyperlinks">
+          <span>📥 Export Excel</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top Metrics Strip -->
+    <section class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-label">Total Ads Monitored</div>
+        <div class="metric-val" id="metric-total-ads">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Winning Ads (30d+ Active)</div>
+        <div class="metric-val highlight" id="metric-winning-ads">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Video Creatives Ratio</div>
+        <div class="metric-val" id="metric-video-ratio">0%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Unique Advertisers</div>
+        <div class="metric-val" id="metric-unique-brands">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Evergreen Ads (90d+)</div>
+        <div class="metric-val" id="metric-evergreen-ads">0</div>
+      </div>
+    </section>
+
+    <!-- Controls & Filter Toolbar -->
+    <section class="toolbar-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Search headline, copy hook, brand or keyword...">
+      </div>
+
+      <select id="filter-page" class="filter-select">
+        <option value="">All Advertisers</option>
+      </select>
+
+      <select id="filter-format" class="filter-select">
+        <option value="">All Formats</option>
+        <option value="Video">Video Creatives</option>
+        <option value="Image">Single Image</option>
+        <option value="Carousel">Carousel / Multi-Card</option>
+      </select>
+
+      <select id="filter-duration" class="filter-select">
+        <option value="">All Durations</option>
+        <option value="testing">Testing (0 - 7 Days)</option>
+        <option value="validating">Validating (8 - 30 Days)</option>
+        <option value="winning">🔥 Winning (30+ Days)</option>
+        <option value="evergreen">🚀 Evergreen (90+ Days)</option>
+      </select>
+
+      <select id="sort-order" class="filter-select">
+        <option value="duration-desc">Longest Running (Winning First)</option>
+        <option value="duration-asc">Shortest Running (Newest First)</option>
+        <option value="brand-asc">Advertiser Name (A-Z)</option>
+      </select>
+
+      <button class="btn" id="btn-sync-storage" title="Sync newly scraped ads from background">
+        <span>🔄 Refresh</span>
+      </button>
+
+      <button class="btn" id="btn-load-sample" style="color: var(--text-2); font-size: 12px;">
+        <span>Demo Data</span>
+      </button>
+    </section>
+
+    <!-- Main Content Area (Ads Grid) -->
+    <main class="content-body" id="main-content">
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">⚡</div>
+        <h2 class="empty-title">Your swipefile is waiting</h2>
+        <p class="empty-desc">
+          Open <b>Facebook Ad Library</b> (<code>facebook.com/ads/library</code>) and search for any brand.
+          AdSorted's floating capsule will capture and organize ads automatically into this local library.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="https://www.facebook.com/ads/library/" target="_blank" class="btn btn-primary">
+            <span>Open Meta Ads Library</span>
+          </a>
+          <button class="btn" id="btn-empty-sample">Load Demo Brand Dataset</button>
+        </div>
+      </div>
+
+      <!-- Grid of Cards -->
+      <div class="ads-grid" id="ads-grid" style="display: none;"></div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Ad Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="drawer-panel" id="drawer-panel">
+    <div class="drawer-header">
+      <div>
+        <h3 id="drawer-brand-name" style="font-size: 16px; font-weight: 600;">Ad Details</h3>
+        <span id="drawer-ad-id" style="font-size: 12px; color: var(--text-3);">Library ID: 123456</span>
+      </div>
+      <button class="icon-btn" id="drawer-close" style="font-size: 18px;">✕</button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- Media Preview Container -->
+      <div class="detail-media-container" id="drawer-media-box"></div>
+
+      <!-- Hook & Copy -->
+      <div>
+        <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px; color: var(--text-2);">
+          Primary Text & Hook Analysis
+        </div>
+        <div class="copy-box" id="drawer-copy-text"></div>
+      </div>
+
+      <!-- Metadata Items -->
+      <div class="metadata-grid">
+        <div class="meta-item">
+          <div class="meta-item-lbl">Running Duration</div>
+          <div class="meta-item-val" id="drawer-duration">1 Day</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item-lbl">Format</div>
+          <div class="meta-item-val" id="drawer-format">Video</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item-lbl">Call To Action</div>
+          <div class="meta-item-val" id="drawer-cta">Learn More</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item-lbl">Start Date</div>
+          <div class="meta-item-val" id="drawer-start-date">2026-11-01</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+        <button class="btn btn-primary" id="drawer-download-media">
+          <span>📥 Download Creative File</span>
+        </button>
+        <a id="drawer-landing-page" target="_blank" class="btn">
+          <span>🔗 Landing Page</span>
+        </a>
+        <a id="drawer-live-meta" target="_blank" class="btn">
+          <span>🏛 Open on Meta Ad Library</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Drive Settings Modal -->
+  <div class="modal-backdrop" id="modal-gdrive">
+    <div class="modal-box">
+      <h3 class="modal-title">Google Drive & Sheets Integration</h3>
+      <p class="modal-desc">
+        Sync collected ads and creative files into company-wise folders (<code>Documents/</code>, <code>Sheets/</code>, <code>Media/</code>) on your Google Drive.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Google Apps Script Webhook URL</label>
+        <input type="url" id="gdrive-webhook-input" class="form-input" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Main Folder Name on Google Drive</label>
+        <input type="text" id="gdrive-root-folder" class="form-input" value="Meta Ads Intelligence">
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <details>
+          <summary style="font-size: 12.5px; color: var(--accent); cursor: pointer; font-weight: 500;">
+            How to get your free 1-click Webhook URL
+          </summary>
+          <div style="margin-top: 8px; font-size: 12px; color: var(--text-2); line-height: 1.5;">
+            1. Open <a href="https://script.google.com" target="_blank" style="color: var(--accent);">script.google.com</a> in your browser.<br>
+            2. Click <b>New Project</b> and paste the script template.<br>
+            3. Click <b>Deploy > New Deployment</b>, choose <b>Web app</b> (Execute as: Me, Access: Anyone).<br>
+            4. Copy the Web app URL and paste it above!
+          </div>
+        </details>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn" id="modal-gdrive-close">Cancel</button>
+        <button class="btn btn-primary" id="modal-gdrive-save">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor & Core Scripts -->
+  <script src="../lib/xlsx.min.js"></script>
+  <script src="../lib/jszip.min.js"></script>
+  <script src="../lib/db.js"></script>
+  <script src="../lib/exporters.js"></script>
+  <script src="../lib/gdrive-sync.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

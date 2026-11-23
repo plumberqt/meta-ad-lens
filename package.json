@@ -1,0 +1,24 @@
+{
+  "name": "meta-ad-lens",
+  "version": "1.0.0",
+  "description": "Local Meta Ads Library Intelligence & Swipefile Exporter for Performance Marketers",
+  "main": "background/service-worker.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "meta",
+    "ads-library",
+    "ad-spy",
+    "performance-marketing",
+    "swipefile",
+    "chrome-extension"
+  ],
+  "author": "Karan",
+  "license": "MIT",
+  "dependencies": {
+    "dexie": "^4.0.11",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.1"
+  }
+}

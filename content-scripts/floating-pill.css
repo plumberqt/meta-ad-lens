@@ -1,0 +1,125 @@
+/* AdSorted - In-Page Floating Capsule & Card Badges (IG sorted Minimalist Aesthetic) */
+
+#adsorted-floating-capsule {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #161618;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#adsorted-floating-capsule:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 14px 28px -5px rgba(0, 0, 0, 0.6);
+}
+
+.adsorted-brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.adsorted-logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F0541F;
+  box-shadow: 0 0 8px #F0541F;
+  animation: adsorted-pulse 2s infinite;
+}
+
+@keyframes adsorted-pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(240, 84, 31, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(240, 84, 31, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(240, 84, 31, 0); }
+}
+
+.adsorted-counter {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #D1D5DB;
+}
+
+.adsorted-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.adsorted-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.adsorted-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.adsorted-btn.primary {
+  background: #F0541F;
+  border-color: #F0541F;
+  color: #FFFFFF;
+}
+
+.adsorted-btn.primary:hover {
+  background: #D8470F;
+  border-color: #D8470F;
+}
+
+.adsorted-btn.active {
+  background: #22C55E;
+  border-color: #22C55E;
+}
+
+/* In-Page Card Badges */
+.adsorted-card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 99;
+  background: rgba(22, 22, 24, 0.92);
+  color: #F0541F;
+  border: 1px solid rgba(240, 84, 31, 0.4);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

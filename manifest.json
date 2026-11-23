@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "AdSorted — Meta Ads Intelligence & Swipefile",
+  "short_name": "AdSorted",
+  "version": "1.0.0",
+  "description": "Local Meta Ads Library intelligence, winning ad detector, bulk media downloader, and swipefile exporter for performance marketers.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open AdSorted Dashboard",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/ads/library/*",
+    "https://facebook.com/ads/library/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.facebook.com/ads/library/*",
+        "https://facebook.com/ads/library/*"
+      ],
+      "js": ["content-scripts/inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.facebook.com/ads/library/*",
+        "https://facebook.com/ads/library/*"
+      ],
+      "js": ["content-scripts/content.js"],
+      "css": ["content-scripts/floating-pill.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content-scripts/inject.js",
+        "icons/*",
+        "dashboard/*",
+        "lib/*"
+      ],
+      "matches": [
+        "https://*.facebook.com/*",
+        "https://facebook.com/*"
+      ]
+    }
+  ]
+}
