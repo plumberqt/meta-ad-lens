@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="dashboard.css">
   <link rel="icon" type="image/png" href="../icons/icon-32.png">
 </head>
+
 <body>
 
   <div class="app-container">
@@ -72,7 +74,8 @@
       <div class="filter-row">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="search-input" class="search-input" placeholder="Search brands, headline, copy hook, CTA, or Ad ID…">
+          <input type="text" id="search-input" class="search-input"
+            placeholder="Search brands, headline, copy hook, CTA, or Ad ID…">
         </div>
 
         <select id="filter-brand" class="filter-select brand-select" title="Filter by Brand / Advertiser">
@@ -223,8 +226,10 @@
         <div class="empty-icon">⚡</div>
         <h2 class="empty-title">Your swipefile is waiting</h2>
         <p class="empty-desc">
-          Open <b>Facebook Ad Library</b> (<code>facebook.com/ads/library</code>) and search for any brand (Nike, Adidas, ASICS, etc.).
-          AdSorted's floating widget will automatically capture ads with full creative dimensions, copy hooks, and platforms.
+          Open <b>Facebook Ad Library</b> (<code>facebook.com/ads/library</code>) and search for any brand (Nike,
+          Adidas, ASICS, etc.).
+          AdSorted's floating widget will automatically capture ads with full creative dimensions, copy hooks, and
+          platforms.
         </p>
         <div style="display: flex; gap: 12px; justify-content: center;">
           <a href="https://www.facebook.com/ads/library/" target="_blank" class="btn btn-primary">
@@ -241,9 +246,11 @@
 
       <!-- 3D Earth Orbit Container (IG sorted pile-spin aesthetic) -->
       <div id="orbit-view-container" style="display: none; height: 580px; position: relative;">
-        <div style="position: absolute; top: 16px; left: 16px; z-index: 10; display: flex; gap: 10px; align-items: center;">
+        <div
+          style="position: absolute; top: 16px; left: 16px; z-index: 10; display: flex; gap: 10px; align-items: center;">
           <span style="font-size: 13px; font-weight: 600; color: var(--text);">🌍 3D Earth Orbital Capture</span>
-          <span style="font-size: 12px; color: var(--text-muted);">(Drag Earth to spin • Click satellite tiles to inspect)</span>
+          <span style="font-size: 12px; color: var(--text-muted);">(Drag Earth to spin • Click satellite tiles to
+            inspect)</span>
         </div>
         <div style="position: absolute; top: 16px; right: 16px; z-index: 10;">
           <button class="btn btn-primary" id="btn-finish-and-sort">
@@ -259,7 +266,8 @@
   <div class="drawer-panel" id="drawer-panel">
     <div class="drawer-header">
       <div style="display: flex; align-items: center; gap: 12px;">
-        <img id="drawer-brand-avatar" src="../icons/icon-48.png" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
+        <img id="drawer-brand-avatar" src="../icons/icon-48.png"
+          style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
         <div>
           <h3 id="drawer-brand-name" style="font-size: 16px; font-weight: 600; margin: 0;">Brand Name</h3>
           <div style="display: flex; gap: 8px; font-size: 12px; color: var(--text-muted); margin-top: 2px;">
@@ -326,7 +334,8 @@
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
           <div class="section-title" style="margin: 0;">Headline</div>
-          <button class="icon-btn" id="btn-copy-headline" title="Copy Headline" style="font-size: 11px;">📋 Copy</button>
+          <button class="icon-btn" id="btn-copy-headline" title="Copy Headline" style="font-size: 11px;">📋
+            Copy</button>
         </div>
         <div id="drawer-headline-text" class="headline-box"></div>
       </div>
@@ -334,7 +343,8 @@
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
           <div class="section-title" style="margin: 0;">Primary Copy / Caption</div>
-          <button class="icon-btn" id="btn-copy-copy" title="Copy Primary Text" style="font-size: 11px;">📋 Copy</button>
+          <button class="icon-btn" id="btn-copy-copy" title="Copy Primary Text" style="font-size: 11px;">📋
+            Copy</button>
         </div>
         <div id="drawer-copy-text" class="copy-box"></div>
       </div>
@@ -344,7 +354,8 @@
         <div class="section-title">Call to Action &amp; Destination Link</div>
         <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
           <span class="cta-badge" id="drawer-cta">Shop Now</span>
-          <a id="drawer-landing-page" href="#" target="_blank" class="btn btn-sm" style="flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+          <a id="drawer-landing-page" href="#" target="_blank" class="btn btn-sm"
+            style="flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
             Visit Landing Page ↗
           </a>
         </div>
@@ -367,7 +378,8 @@
     <div class="modal-box">
       <h2 style="font-size: 18px; font-weight: 700; color: #f87171; margin-bottom: 8px;">Reset Ad Library?</h2>
       <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
-        This will permanently clear all captured advertisements from your local storage so you can start a fresh research session from scratch.
+        This will permanently clear all captured advertisements from your local storage so you can start a fresh
+        research session from scratch.
       </p>
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button class="btn" id="btn-cancel-reset">Cancel</button>
@@ -390,7 +402,8 @@
         <label class="form-label">Google Drive Root Folder Name</label>
         <input type="text" id="gdrive-root-folder" class="form-input" value="Meta_Ads_Intelligence_Hub">
         <label class="form-label" style="margin-top: 12px;">Sync Webhook / Script URL (Optional)</label>
-        <input type="text" id="gdrive-webhook-input" class="form-input" placeholder="https://script.google.com/macros/s/...">
+        <input type="text" id="gdrive-webhook-input" class="form-input"
+          placeholder="https://script.google.com/macros/s/...">
       </div>
       <div class="modal-footer">
         <button class="btn" id="modal-gdrive-cancel">Cancel</button>
@@ -408,4 +421,5 @@
   <script src="../lib/orbital-sphere.js"></script>
   <script src="dashboard.js"></script>
 </body>
+
 </html>

@@ -265,10 +265,10 @@
           try {
             const data = JSON.parse(text);
             recursivelyExtractAds(data);
-          } catch (e) {}
+          } catch (e) { }
         }
       });
-    } catch (err) {}
+    } catch (err) { }
   }
 
   // 2. Intercept XMLHttpRequest for /api/graphql/ and related endpoints
@@ -287,12 +287,12 @@
             respText.split('\n').forEach(line => {
               const trimmed = line.trim();
               if (trimmed) {
-                try { recursivelyExtractAds(JSON.parse(trimmed)); } catch (e) {}
+                try { recursivelyExtractAds(JSON.parse(trimmed)); } catch (e) { }
               }
             });
           }
         }
-      } catch (err) {}
+      } catch (err) { }
     });
     return originalXHRSend.apply(this, arguments);
   };
@@ -314,13 +314,13 @@
             text.split('\n').forEach(line => {
               const trimmed = line.trim();
               if (trimmed) {
-                try { recursivelyExtractAds(JSON.parse(trimmed)); } catch (e) {}
+                try { recursivelyExtractAds(JSON.parse(trimmed)); } catch (e) { }
               }
             });
           }
-        }).catch(() => {});
+        }).catch(() => { });
       }
-    } catch (err) {}
+    } catch (err) { }
     return response;
   };
 
