@@ -97,7 +97,7 @@
         </select>
       </div>
 
-      <!-- Filter Row 2: Format, Dimensions, Duration & Active Date Overlap Range -->
+      <!-- Filter Row 2: Format, Dimensions, Category, Duration & Active Date Overlap Range -->
       <div class="filter-row">
         <select id="filter-format" class="filter-select" title="Filter by Creative Format">
           <option value="">All Formats</option>
@@ -105,6 +105,18 @@
           <option value="Image">Single Image (▢)</option>
           <option value="Carousel">Carousel / Multi-Card (❐)</option>
           <option value="DCO">Multiple Versions (DCO)</option>
+        </select>
+
+        <select id="filter-category" class="filter-select" title="Filter by Marketing Angle / Industry">
+          <option value="">All Categories &amp; Angles</option>
+          <option value="ecommerce">E-Commerce &amp; DTC</option>
+          <option value="saas_tech">SaaS &amp; Tech</option>
+          <option value="lead_gen">Lead Gen &amp; B2B</option>
+          <option value="finance_realestate">Finance &amp; Real Estate</option>
+          <option value="health_wellness">Health &amp; Wellness</option>
+          <option value="fashion_beauty">Fashion &amp; Apparel</option>
+          <option value="food_beverage">Food &amp; Beverage</option>
+          <option value="education_coaching">Education &amp; Coaching</option>
         </select>
 
         <select id="filter-dimensions" class="filter-select" title="Filter by Creative Dimensions &amp; Aspect Ratio">
@@ -312,12 +324,18 @@
 
       <!-- Headline & Primary Copy -->
       <div>
-        <div class="section-title">Headline</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <div class="section-title" style="margin: 0;">Headline</div>
+          <button class="icon-btn" id="btn-copy-headline" title="Copy Headline" style="font-size: 11px;">📋 Copy</button>
+        </div>
         <div id="drawer-headline-text" class="headline-box"></div>
       </div>
 
       <div>
-        <div class="section-title">Primary Copy / Caption</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <div class="section-title" style="margin: 0;">Primary Copy / Caption</div>
+          <button class="icon-btn" id="btn-copy-copy" title="Copy Primary Text" style="font-size: 11px;">📋 Copy</button>
+        </div>
         <div id="drawer-copy-text" class="copy-box"></div>
       </div>
 

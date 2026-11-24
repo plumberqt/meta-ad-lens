@@ -6,6 +6,18 @@
 
 ---
 
+## 🚀 New in v1.4.0: High-Fidelity Media & Copy Extraction + Category Angle Filtering
+
+> **Critical Upgrade: Fixed media asset extraction to guarantee 100% video, carousel, and static image capture without brand logo mix-ups. Unlocked complete primary copy, headlines, descriptions, interactive carousel sliders, and category angle segmentation.**
+
+- **🎬 True Creative Media Extraction**: Universal GraphQL interception + DOM parser strictly separates the advertiser avatar from creative assets. Creative video posters, HD video files, carousel slides, and high-res images are now accurately extracted without falling back to the brand logo.
+- **📝 Complete Primary Text & Headline Capture**: Preserves full primary ad copy (newlines intact), headline titles, descriptions, and CTA labels without dropping copy that mentions the advertiser brand name.
+- **❐ Interactive Carousel Card Slider**: Ad detail drawer now includes an interactive multi-card viewer with *'◀ Prev Card'* and *'Next Card ▶'* buttons to inspect each card's image, title, and link.
+- **📋 1-Click Copy Actions**: Instant copy buttons for **"📋 Copy Headline"**, **"📋 Copy Primary Copy"**, and **"📋 Copy Library ID"** with real-time feedback.
+- **🏷️ Marketing Angle & Category Filtering**: Added category dropdown supporting E-Commerce & DTC, SaaS & Tech, Lead Gen & B2B, Finance & Real Estate, Health & Wellness, Fashion & Apparel, Food & Beverage, and Education & Coaching.
+
+---
+
 ## 🚀 New in v1.3.0: CRM Multi-Layer Filtering, Draggable Widget & Session Reset
 
 > **Major Release: Complete CRM-grade segmentation, draggable in-page floating widget with position memory, instant session reset, mathematical active-date interval overlap filtering, and comprehensive ad drawer inspector.**
