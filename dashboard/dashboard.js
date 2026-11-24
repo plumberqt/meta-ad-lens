@@ -715,7 +715,7 @@
 
     const thumbHtml = thumbUrl ? `
       <div style="position: relative; width: 100%; height: 100%;">
-        <img src="${thumbUrl}" alt="Creative Preview" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.innerHTML='<div style=\\'color:#6B7280;font-size:12px;display:flex;align-items:center;justify-content:center;height:100%;\\'>No Visual Preview</div>'">
+        <img src="${thumbUrl}" alt="Creative Preview" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
         ${isVideo ? `<span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px);">▶ Video</span>` : ''}
         ${isCarousel ? `<span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px);">❐ Carousel</span>` : ''}
       </div>
@@ -731,7 +731,7 @@
       </div>
       <div class="ad-info-box">
         <div class="ad-brand-row" style="display: flex; align-items: center; gap: 8px;">
-          <img src="${ad.page_avatar || '../icons/icon-32.png'}" alt="${ad.page_name}" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0;" onerror="this.src='../icons/icon-32.png'">
+          <img src="${ad.page_avatar || '../icons/icon-32.png'}" alt="${ad.page_name}" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
           <div style="min-width: 0; flex: 1;">
             <span class="ad-brand-title" title="${ad.page_name}" style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;">${ad.page_name || 'Advertiser'}</span>
             <span style="font-size: 11px; color: var(--text-muted); display: block;">${ad.instagram_actor || ''}</span>
@@ -748,6 +748,12 @@
         </div>
       </div>
     `;
+
+    card.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', () => {
+        img.src = '../icons/icon-48.png';
+      }, { once: true });
+    });
 
     card.addEventListener('click', (e) => {
       if (e.target.tagName === 'A') return;
@@ -781,7 +787,7 @@
         elDrawerMediaBox.innerHTML = `
           <div style="position: relative; width: 100%; display: flex; flex-direction: column; align-items: center;">
             <div style="position: relative; max-width: 100%; max-height: 360px; border-radius: 10px; overflow: hidden;">
-              <img src="${cardImg}" style="max-width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px;" onerror="this.src='../icons/icon-48.png'">
+              <img src="${cardImg}" style="max-width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px;">
               <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.75); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 4px;">
                 Card ${currentCardIdx + 1} of ${ad.cards.length}
               </span>
@@ -794,6 +800,9 @@
           </div>
         `;
 
+        const cImg = elDrawerMediaBox.querySelector('img');
+        if (cImg) cImg.addEventListener('error', () => { cImg.src = '../icons/icon-48.png'; }, { once: true });
+
         const prevBtn = document.getElementById('btn-prev-carousel');
         const nextBtn = document.getElementById('btn-next-carousel');
         if (prevBtn) prevBtn.onclick = () => { if (currentCardIdx > 0) { currentCardIdx--; renderCarousel(); } };
@@ -802,8 +811,10 @@
       renderCarousel();
     } else if (ad.thumbnailUrl || ad.preview_url) {
       elDrawerMediaBox.innerHTML = `
-        <img src="${ad.thumbnailUrl || ad.preview_url}" style="max-width:100%; max-height:360px; border-radius:10px; object-fit:contain;" onerror="this.src='../icons/icon-48.png'">
+        <img src="${ad.thumbnailUrl || ad.preview_url}" style="max-width:100%; max-height:360px; border-radius:10px; object-fit:contain;">
       `;
+      const mImg = elDrawerMediaBox.querySelector('img');
+      if (mImg) mImg.addEventListener('error', () => { mImg.src = '../icons/icon-48.png'; }, { once: true });
     } else {
       elDrawerMediaBox.innerHTML = `<div style="padding: 40px; color: var(--text-muted);">No Media Asset Available</div>`;
     }
