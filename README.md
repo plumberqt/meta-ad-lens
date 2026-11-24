@@ -6,6 +6,23 @@
 
 ---
 
+## 🚀 New in v1.3.0: CRM Multi-Layer Filtering, Draggable Widget & Session Reset
+
+> **Major Release: Complete CRM-grade segmentation, draggable in-page floating widget with position memory, instant session reset, mathematical active-date interval overlap filtering, and comprehensive ad drawer inspector.**
+
+- **🧹 Complete Reset Functionality**: Instant one-click session reset with confirmation dialogs both inside the floating in-page widget and the intelligence dashboard. Wipes local storage & in-memory session queues across all open tabs to guarantee zero dataset mixing.
+- **🏢 Brand & Account-Wise CRM Segmentation**: Filter by identified brand name (Nike, Adidas, ASICS...), verified Instagram handles (`@handle`), and Facebook page identities with dynamic count badges.
+- **📅 Accurate Date Overlap Engine**: Implements true temporal interval overlap math ($\max(T_{start}, F_{start}) \le \min(T_{end}, F_{end})$). Selecting January or any custom range accurately isolates ads active during that window without leaking outside ads.
+- **⏱️ Live Running Duration Calculation**: Real-time duration math calculating exact total days, years, months, and days relative to today.
+- **📐 Creative Formats & Dimensions**: Direct filtering across Static Image, Video, Carousel, Dynamic Creative, and aspect ratios ($1:1$, $9:16$, $16:9$, $4:5$).
+- **🌐 Delivery Platform Breakdown**: Filter by Instagram, Facebook, WhatsApp, Audience Network, and Multi-platform distribution.
+- **🎯 Stackable CRM Filter Bar & Group-By View**: Multi-layer filters with active dismissible chips, 'Reset All' button, and dynamic grouping (by Brand, Format, Platform, or Duration).
+- **🪟 Interactive Ad Drawer Inspector**: Inspect high-res assets, direct Meta Ad Library link, Library ID with 1-click copy, brand avatar, handle, delivery platforms, headline, copy hooks, CTA, landing destination, and download media.
+- **📊 Advanced Multi-Sheet Excel Export**: Full 16-column CRM export reflecting active filter states.
+- **🖱️ Draggable Floating In-Page Widget**: Reposition anywhere on screen with smooth drag handle, minimize/maximize state, and persistent coordinates via `localStorage`.
+
+---
+
 ## 🌍 New in v1.2.0: Multi-Language Agnostic Engine & Bezier Flying Physics
 
 > **Full alignment with IG sorted architecture: 100% language-agnostic ad extraction (zero reliance on English strings like "Library ID:"), sleek Shadow DOM `<saved-sorted-panel>` floating widget with natural human auto-scroll, and quadratic Bezier curve flight trajectories for sorting.**

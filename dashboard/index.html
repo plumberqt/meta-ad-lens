@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AdSorted — Meta Ads Library Intelligence</title>
+  <title>AdSorted — Meta Ads Library Intelligence & CRM Segmentation</title>
   <link rel="stylesheet" href="dashboard.css">
   <link rel="icon" type="image/png" href="../icons/icon-32.png">
 </head>
@@ -17,20 +17,23 @@
           <span class="brand-dot"></span>
           AdSorted
         </h1>
-        <span class="brand-tagline">Meta Ads Library Intelligence</span>
+        <span class="brand-tagline">Meta Ads Intelligence &amp; Swipefile CRM</span>
       </div>
 
       <div class="header-actions">
+        <button class="btn btn-danger" id="btn-reset-library" title="Clear all collected ads and start fresh">
+          <span>↺ Reset Library</span>
+        </button>
         <button class="btn" id="btn-gdrive-settings" title="Configure Google Drive Sync">
           <span>☁ Google Drive</span>
         </button>
-        <button class="btn" id="btn-visual-report" title="Generate Client-Ready Printable PDF Pitch Deck">
-          <span>📑 Visual Report</span>
+        <button class="btn" id="btn-visual-report" title="Generate Client-Ready Printable Pitch Deck">
+          <span>📄 Visual Report</span>
         </button>
-        <button class="btn" id="btn-export-csv" title="Export Raw CSV">
-          <span>📄 CSV</span>
+        <button class="btn" id="btn-export-csv" title="Export Filtered CSV">
+          <span>📑 CSV</span>
         </button>
-        <button class="btn" id="btn-bulk-zip" title="Bulk Download All HD Videos & Images">
+        <button class="btn" id="btn-bulk-zip" title="Bulk Download All HD Videos &amp; Images">
           <span>📦 Media ZIP</span>
         </button>
         <button class="btn btn-primary" id="btn-export-excel" title="Download Formatted Excel Workbook with Hyperlinks">
@@ -54,7 +57,7 @@
         <div class="metric-val" id="metric-video-ratio">0%</div>
       </div>
       <div class="metric-card">
-        <div class="metric-label">Unique Advertisers</div>
+        <div class="metric-label">Identified Advertisers</div>
         <div class="metric-val" id="metric-unique-brands">0</div>
       </div>
       <div class="metric-card">
@@ -63,62 +66,153 @@
       </div>
     </section>
 
-    <!-- Controls & Filter Toolbar -->
-    <section class="toolbar-section">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" class="search-input" placeholder="Search headline, copy hook, brand or keyword...">
+    <!-- CRM-Style Multi-Layer Filter Engine -->
+    <section class="toolbar-section crm-filter-container">
+      <!-- Filter Row 1: Search, Brand, Instagram, Facebook & Platform -->
+      <div class="filter-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search brands, headline, copy hook, CTA, or Ad ID…">
+        </div>
+
+        <select id="filter-brand" class="filter-select brand-select" title="Filter by Brand / Advertiser">
+          <option value="">All Brands / Advertisers</option>
+        </select>
+
+        <select id="filter-ig" class="filter-select" title="Filter by Instagram Account">
+          <option value="">All Instagram Accounts</option>
+        </select>
+
+        <select id="filter-fb" class="filter-select" title="Filter by Facebook Page">
+          <option value="">All Facebook Pages</option>
+        </select>
+
+        <select id="filter-platform" class="filter-select" title="Filter by Delivery Platform">
+          <option value="">All Delivery Platforms</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="audience_network">Audience Network</option>
+          <option value="multi">Multi-Platform (Omnichannel)</option>
+        </select>
       </div>
 
-      <select id="filter-page" class="filter-select">
-        <option value="">All Advertisers</option>
-      </select>
+      <!-- Filter Row 2: Format, Dimensions, Duration & Active Date Overlap Range -->
+      <div class="filter-row">
+        <select id="filter-format" class="filter-select" title="Filter by Creative Format">
+          <option value="">All Formats</option>
+          <option value="Video">Video Creatives (▶)</option>
+          <option value="Image">Single Image (▢)</option>
+          <option value="Carousel">Carousel / Multi-Card (❐)</option>
+          <option value="DCO">Multiple Versions (DCO)</option>
+        </select>
 
-      <select id="filter-format" class="filter-select">
-        <option value="">All Formats</option>
-        <option value="Video">Video Creatives</option>
-        <option value="Image">Single Image</option>
-        <option value="Carousel">Carousel / Multi-Card</option>
-      </select>
+        <select id="filter-dimensions" class="filter-select" title="Filter by Creative Dimensions &amp; Aspect Ratio">
+          <option value="">All Dimensions / Ratios</option>
+          <option value="1:1">1:1 Square (Feed)</option>
+          <option value="9:16">9:16 Vertical (Story / Reel)</option>
+          <option value="16:9">16:9 Landscape (Video)</option>
+          <option value="4:5">4:5 Portrait (Feed)</option>
+        </select>
 
-      <select id="filter-duration" class="filter-select">
-        <option value="">All Durations</option>
-        <option value="testing">Testing (0 - 7 Days)</option>
-        <option value="validating">Validating (8 - 30 Days)</option>
-        <option value="winning">🔥 Winning (30+ Days)</option>
-        <option value="evergreen">🚀 Evergreen (90+ Days)</option>
-      </select>
+        <select id="filter-duration" class="filter-select" title="Filter by Running Duration">
+          <option value="">All Running Durations</option>
+          <option value="testing">Testing (< 7 Days)</option>
+          <option value="validating">Validating (8 - 30 Days)</option>
+          <option value="winning">🔥 Winning (30+ Days)</option>
+          <option value="scaled">🚀 Scaled Winner (60+ Days)</option>
+          <option value="evergreen">💎 Evergreen (90+ Days)</option>
+          <option value="6months">👑 6 Months+ (180d+)</option>
+          <option value="1year">🏆 1 Year+ (365d+)</option>
+        </select>
 
-      <select id="sort-order" class="filter-select">
-        <option value="duration-desc">Longest Running (Winning First)</option>
-        <option value="duration-asc">Shortest Running (Newest First)</option>
-        <option value="brand-asc">Advertiser Name (A-Z)</option>
-      </select>
+        <select id="filter-date-preset" class="filter-select" title="Filter by Active Date Overlap Period">
+          <option value="all">All Time Periods</option>
+          <option value="last_7d">Active in Last 7 Days</option>
+          <option value="last_30d">Active in Last 30 Days</option>
+          <option value="last_60d">Active in Last 60 Days</option>
+          <option value="last_90d">Active in Last 90 Days</option>
+          <option value="month_jan">Active in January</option>
+          <option value="month_feb">Active in February</option>
+          <option value="month_mar">Active in March</option>
+          <option value="month_apr">Active in April</option>
+          <option value="month_may">Active in May</option>
+          <option value="month_jun">Active in June</option>
+          <option value="month_jul">Active in July</option>
+          <option value="month_aug">Active in August</option>
+          <option value="month_sep">Active in September</option>
+          <option value="month_oct">Active in October</option>
+          <option value="month_nov">Active in November</option>
+          <option value="month_dec">Active in December</option>
+          <option value="year_2026">Active in 2026</option>
+          <option value="year_2025">Active in 2025</option>
+          <option value="custom">Custom Date Range…</option>
+        </select>
 
-      <!-- View Switcher (Grid vs 3D Earth Orbit) -->
-      <div style="display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 8px; border: 1px solid var(--border);">
-        <button class="btn" id="view-mode-grid" style="padding: 4px 10px; font-size: 12px; background: var(--surface); border: 0; font-weight: 600;">⊞ Grid</button>
-        <button class="btn" id="view-mode-orbit" style="padding: 4px 10px; font-size: 12px; background: transparent; border: 0;">🌍 3D Orbit</button>
+        <!-- Custom Date Range Pickers -->
+        <div id="custom-date-box" class="custom-date-box" style="display: none;">
+          <input type="date" id="date-from" class="date-input" title="From Date">
+          <span style="color: var(--text-muted); font-size: 11px;">to</span>
+          <input type="date" id="date-to" class="date-input" title="To Date">
+        </div>
       </div>
 
-      <button class="btn" id="btn-sync-storage" title="Sync newly scraped ads from background">
-        <span>🔄 Refresh</span>
-      </button>
+      <!-- Filter Row 3: Grouping, Sorting, View Switcher & Clear Filters -->
+      <div class="filter-row filter-controls-row">
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <label style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Group By:</label>
+          <select id="group-by" class="filter-select">
+            <option value="none">None (Flat List)</option>
+            <option value="brand">Group by Brand / Advertiser</option>
+            <option value="format">Group by Format</option>
+            <option value="duration">Group by Duration Tier</option>
+            <option value="platform">Group by Platform</option>
+          </select>
 
-      <button class="btn" id="btn-load-sample" style="color: var(--text-2); font-size: 12px;">
-        <span>Demo Data</span>
-      </button>
+          <label style="font-size: 12px; color: var(--text-muted); font-weight: 500; margin-left: 8px;">Sort:</label>
+          <select id="sort-order" class="filter-select">
+            <option value="duration-desc">Longest Running (Winning First)</option>
+            <option value="duration-asc">Shortest Running (Newest First)</option>
+            <option value="date-desc">Start Date (Newest First)</option>
+            <option value="brand-asc">Brand Name (A-Z)</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 8px; align-items: center; margin-left: auto;">
+          <!-- View Switcher (Grid vs 3D Earth Orbit) -->
+          <div class="view-toggle-group">
+            <button class="btn" id="view-mode-grid">⊞ Grid</button>
+            <button class="btn" id="view-mode-orbit">🌍 3D Orbit</button>
+          </div>
+
+          <button class="btn" id="btn-sync-storage" title="Sync newly scraped ads from background">
+            <span>🔄 Refresh</span>
+          </button>
+          <button class="btn btn-subtle" id="btn-clear-filters" title="Reset all active filters to default">
+            <span>✕ Clear Filters</span>
+          </button>
+          <button class="btn" id="btn-load-sample" style="color: var(--text-muted); font-size: 12px;">
+            <span>Sample Brands</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Filter Chips / Pills -->
+      <div class="active-pills-bar" id="active-pills-bar" style="display: none;">
+        <span class="active-pills-label">Active Filters:</span>
+        <div class="pills-list" id="pills-list"></div>
+      </div>
     </section>
 
-    <!-- Main Content Area (Ads Grid) -->
+    <!-- Main Content Area -->
     <main class="content-body" id="main-content">
       <!-- Empty State -->
       <div class="empty-state" id="empty-state">
         <div class="empty-icon">⚡</div>
         <h2 class="empty-title">Your swipefile is waiting</h2>
         <p class="empty-desc">
-          Open <b>Facebook Ad Library</b> (<code>facebook.com/ads/library</code>) and search for any brand.
-          AdSorted's floating capsule will capture and organize ads automatically into this local library.
+          Open <b>Facebook Ad Library</b> (<code>facebook.com/ads/library</code>) and search for any brand (Nike, Adidas, ASICS, etc.).
+          AdSorted's floating widget will automatically capture ads with full creative dimensions, copy hooks, and platforms.
         </p>
         <div style="display: flex; gap: 12px; justify-content: center;">
           <a href="https://www.facebook.com/ads/library/" target="_blank" class="btn btn-primary">
@@ -128,128 +222,172 @@
         </div>
       </div>
 
-      <!-- Grid of Cards -->
-      <div class="ads-grid" id="ads-grid" style="display: none;"></div>
+      <!-- Grid of Cards (Flat or Grouped) -->
+      <div class="ads-grid-container" id="ads-grid-container" style="display: none;">
+        <div class="ads-grid" id="ads-grid"></div>
+      </div>
 
       <!-- 3D Earth Orbit Container (IG sorted pile-spin aesthetic) -->
-      <div id="orbit-view-container" style="display: none; height: 560px; position: relative;">
+      <div id="orbit-view-container" style="display: none; height: 580px; position: relative;">
         <div style="position: absolute; top: 16px; left: 16px; z-index: 10; display: flex; gap: 10px; align-items: center;">
           <span style="font-size: 13px; font-weight: 600; color: var(--text);">🌍 3D Earth Orbital Capture</span>
-          <span style="font-size: 12px; color: var(--text-2);">(Drag to rotate Earth globe • Hover/Click to inspect)</span>
+          <span style="font-size: 12px; color: var(--text-muted);">(Drag Earth to spin • Click satellite tiles to inspect)</span>
         </div>
         <div style="position: absolute; top: 16px; right: 16px; z-index: 10;">
           <button class="btn btn-primary" id="btn-finish-and-sort">
-            <span>✨ Finish & Sort Piles</span>
+            <span>✨ Finish &amp; Sort Piles</span>
           </button>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- Slide-Over Ad Inspector Drawer -->
+  <!-- Slide-Over Ad Inspector Drawer (Comprehensive Ad-Level Details) -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <div class="drawer-panel" id="drawer-panel">
     <div class="drawer-header">
-      <div>
-        <h3 id="drawer-brand-name" style="font-size: 16px; font-weight: 600;">Ad Details</h3>
-        <span id="drawer-ad-id" style="font-size: 12px; color: var(--text-3);">Library ID: 123456</span>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img id="drawer-brand-avatar" src="../icons/icon-48.png" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;">
+        <div>
+          <h3 id="drawer-brand-name" style="font-size: 16px; font-weight: 600; margin: 0;">Brand Name</h3>
+          <div style="display: flex; gap: 8px; font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+            <span id="drawer-ad-id">Library ID: 123456</span>
+            <button class="icon-btn" id="btn-copy-id" title="Copy Ad ID" style="font-size: 11px;">📋 Copy</button>
+          </div>
+        </div>
       </div>
       <button class="icon-btn" id="drawer-close" style="font-size: 18px;">✕</button>
     </div>
 
     <div class="drawer-content">
-      <!-- Media Preview Container -->
-      <div class="detail-media-container" id="drawer-media-box"></div>
+      <!-- Media Showcase -->
+      <div id="drawer-media-box" class="drawer-media-box"></div>
 
-      <!-- Hook & Copy -->
-      <div>
-        <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px; color: var(--text-2);">
-          Primary Text & Hook Analysis
+      <!-- Creative Specs & Dimensions Strip -->
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-label">Creative Dimensions</div>
+          <div class="spec-val" id="drawer-dimensions">1080 x 1080</div>
         </div>
-        <div class="copy-box" id="drawer-copy-text"></div>
+        <div class="spec-card">
+          <div class="spec-label">Aspect Ratio</div>
+          <div class="spec-val" id="drawer-aspect-ratio">1:1 Square</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Running Duration</div>
+          <div class="spec-val highlight" id="drawer-duration">84 Days</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Ad Format</div>
+          <div class="spec-val" id="drawer-format">Video</div>
+        </div>
       </div>
 
-      <!-- Metadata Items -->
-      <div class="metadata-grid">
-        <div class="meta-item">
-          <div class="meta-item-lbl">Running Duration</div>
-          <div class="meta-item-val" id="drawer-duration">1 Day</div>
+      <!-- Delivery Platforms -->
+      <div>
+        <div class="section-title">Delivery Platforms</div>
+        <div class="platforms-list" id="drawer-platforms"></div>
+      </div>
+
+      <!-- Account & Identities Breakdown -->
+      <div class="identities-box">
+        <div class="section-title">Advertiser Identities</div>
+        <div class="identity-row">
+          <span>Instagram Account:</span>
+          <b id="drawer-ig-account">@brand</b>
         </div>
-        <div class="meta-item">
-          <div class="meta-item-lbl">Format</div>
-          <div class="meta-item-val" id="drawer-format">Video</div>
+        <div class="identity-row">
+          <span>Facebook Page:</span>
+          <a id="drawer-fb-page" href="#" target="_blank">View Page</a>
         </div>
-        <div class="meta-item">
-          <div class="meta-item-lbl">Call To Action</div>
-          <div class="meta-item-val" id="drawer-cta">Learn More</div>
+        <div class="identity-row">
+          <span>Active Period:</span>
+          <span id="drawer-active-dates">Nov 12, 2025 → Currently Active</span>
         </div>
-        <div class="meta-item">
-          <div class="meta-item-lbl">Start Date</div>
-          <div class="meta-item-val" id="drawer-start-date">2026-11-01</div>
+        <div class="identity-row" id="drawer-version-row" style="display: none;">
+          <span>Ad Variations:</span>
+          <span id="drawer-version-text" style="color: #60a5fa;">Multiple versions running</span>
+        </div>
+      </div>
+
+      <!-- Headline & Primary Copy -->
+      <div>
+        <div class="section-title">Headline</div>
+        <div id="drawer-headline-text" class="headline-box"></div>
+      </div>
+
+      <div>
+        <div class="section-title">Primary Copy / Caption</div>
+        <div id="drawer-copy-text" class="copy-box"></div>
+      </div>
+
+      <!-- Call to Action & Destination URL -->
+      <div>
+        <div class="section-title">Call to Action &amp; Destination Link</div>
+        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
+          <span class="cta-badge" id="drawer-cta">Shop Now</span>
+          <a id="drawer-landing-page" href="#" target="_blank" class="btn btn-sm" style="flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            Visit Landing Page ↗
+          </a>
         </div>
       </div>
 
       <!-- Actions -->
-      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-        <button class="btn btn-primary" id="drawer-download-media">
-          <span>📥 Download Creative File</span>
+      <div style="display: flex; gap: 10px; margin-top: 14px; padding-bottom: 20px;">
+        <button class="btn btn-primary" id="drawer-download-media" style="flex: 1;">
+          <span>⬇ Download Creative Asset</span>
         </button>
-        <a id="drawer-landing-page" target="_blank" class="btn">
-          <span>🔗 Landing Page</span>
-        </a>
-        <a id="drawer-live-meta" target="_blank" class="btn">
-          <span>🏛 Open on Meta Ad Library</span>
+        <a class="btn" id="drawer-live-meta" href="#" target="_blank" style="flex: 1; text-align: center;">
+          <span>↗ View in Meta Ad Library</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Google Drive Settings Modal -->
-  <div class="modal-backdrop" id="modal-gdrive">
+  <!-- Reset Confirmation Modal -->
+  <dialog class="reset-dialog" id="reset-modal">
     <div class="modal-box">
-      <h3 class="modal-title">Google Drive & Sheets Integration</h3>
-      <p class="modal-desc">
-        Sync collected ads and creative files into company-wise folders (<code>Documents/</code>, <code>Sheets/</code>, <code>Media/</code>) on your Google Drive.
+      <h2 style="font-size: 18px; font-weight: 700; color: #f87171; margin-bottom: 8px;">Reset Ad Library?</h2>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+        This will permanently clear all captured advertisements from your local storage so you can start a fresh research session from scratch.
       </p>
-
-      <div class="form-group">
-        <label class="form-label">Google Apps Script Webhook URL</label>
-        <input type="url" id="gdrive-webhook-input" class="form-input" placeholder="https://script.google.com/macros/s/.../exec">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Main Folder Name on Google Drive</label>
-        <input type="text" id="gdrive-root-folder" class="form-input" value="Meta Ads Intelligence">
-      </div>
-
-      <div style="margin-bottom: 16px;">
-        <details>
-          <summary style="font-size: 12.5px; color: var(--accent); cursor: pointer; font-weight: 500;">
-            How to get your free 1-click Webhook URL
-          </summary>
-          <div style="margin-top: 8px; font-size: 12px; color: var(--text-2); line-height: 1.5;">
-            1. Open <a href="https://script.google.com" target="_blank" style="color: var(--accent);">script.google.com</a> in your browser.<br>
-            2. Click <b>New Project</b> and paste the script template.<br>
-            3. Click <b>Deploy > New Deployment</b>, choose <b>Web app</b> (Execute as: Me, Access: Anyone).<br>
-            4. Copy the Web app URL and paste it above!
-          </div>
-        </details>
-      </div>
-
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
-        <button class="btn" id="modal-gdrive-close">Cancel</button>
-        <button class="btn btn-primary" id="modal-gdrive-save">Save & Connect</button>
+        <button class="btn" id="btn-cancel-reset">Cancel</button>
+        <button class="btn btn-danger" id="btn-confirm-reset">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Google Drive Modal -->
+  <div class="modal-backdrop" id="modal-gdrive" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Google Drive Sync Settings</h3>
+        <button class="icon-btn" id="modal-gdrive-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+          Configure local direct export or webhook for organizing ads into Documents, Sheets, and Media folders.
+        </p>
+        <label class="form-label">Google Drive Root Folder Name</label>
+        <input type="text" id="gdrive-root-folder" class="form-input" value="Meta_Ads_Intelligence_Hub">
+        <label class="form-label" style="margin-top: 12px;">Sync Webhook / Script URL (Optional)</label>
+        <input type="text" id="gdrive-webhook-input" class="form-input" placeholder="https://script.google.com/macros/s/...">
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="modal-gdrive-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-gdrive-save">Save Settings</button>
       </div>
     </div>
   </div>
 
-  <!-- Vendor & Core Scripts -->
+  <!-- Scripts -->
   <script src="../lib/xlsx.min.js"></script>
   <script src="../lib/jszip.min.js"></script>
   <script src="../lib/db.js"></script>
-  <script src="../lib/orbital-sphere.js"></script>
   <script src="../lib/exporters.js"></script>
   <script src="../lib/gdrive-sync.js"></script>
+  <script src="../lib/orbital-sphere.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>

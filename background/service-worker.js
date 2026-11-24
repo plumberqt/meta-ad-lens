@@ -1,7 +1,6 @@
 // AdSorted / MetaAdLens - Background Service Worker (Manifest V3)
 // Handles extension lifecycle, media downloading (CORS bypass), and storage routing.
 
-// Open dashboard when action icon is clicked
 chrome.action.onClicked.addListener(async (tab) => {
   openDashboard();
 });
@@ -19,7 +18,6 @@ async function openDashboard() {
   }
 }
 
-// Message listener for content scripts & dashboard
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || !message.type) return false;
 
@@ -80,7 +78,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           const total = Object.keys(existing).length;
           sendResponse({ success: true, ok: true, total: total, added: newCount });
 
-          // Broadcast to any open dashboard tabs
+          // Broadcast to open dashboard & content script tabs
           chrome.runtime.sendMessage({
             type: 'ss:library-updated',
             added: newCount,
@@ -100,10 +98,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       return true;
     }
 
+    // Complete Session & Storage Reset
     case 'CLEAR_STORED_ADS':
     case 'ss:clear': {
       chrome.storage.local.remove(['ad_library_items'], () => {
         sendResponse({ success: true, ok: true });
+        
+        // Broadcast reset to all tabs (dashboard + content scripts)
+        chrome.tabs.query({}, (tabs) => {
+          tabs.forEach(t => {
+            if (t.id) {
+              chrome.tabs.sendMessage(t.id, { type: 'ss:reset-session' }).catch(() => {});
+            }
+          });
+        });
+
         chrome.runtime.sendMessage({
           type: 'ss:library-updated',
           added: 0,
