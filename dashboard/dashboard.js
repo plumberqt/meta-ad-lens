@@ -15,6 +15,7 @@
   // CRM Active Filter State
   const activeFilters = {
     search: '',
+    source: '',
     brand: '',
     ig: '',
     fb: '',
@@ -39,6 +40,7 @@
 
   // Filter Elements
   const elSearchInput = document.getElementById('search-input');
+  const elFilterSource = document.getElementById('filter-source');
   const elFilterBrand = document.getElementById('filter-brand');
   const elFilterIg = document.getElementById('filter-ig');
   const elFilterFb = document.getElementById('filter-fb');
@@ -277,6 +279,48 @@
       cta_text: 'Get 5 Free Travel Packs', link_url: 'https://drinkag1.com/starter', destinationUrl: 'https://drinkag1.com/starter',
       start_date: '2025-08-01T00:00:00.000Z', end_date: null, is_active: true,
       active_days: 206, duration_formatted: '206 days (6 mos, 23 days)', duration_short: '206d'
+    },
+    {
+      source: 'google', channel: 'Google Ads',
+      ad_archive_id: 'CR990011223344', id: 'CR990011223344',
+      page_name: 'Shopify', page_id: 'AR1122334455',
+      domain: 'shopify.com', instagram_actor: 'shopify.com',
+      facebook_page_url: 'https://adstransparency.google.com/advertiser/AR1122334455',
+      format: 'Video', mediaType: 'video',
+      dimensions: { width: 1280, height: 720 }, dimension_str: '1280x720',
+      aspect_ratio: '16:9', aspect_label: '16:9 YouTube / Video',
+      platforms: ['google', 'youtube'],
+      thumbnailUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80',
+      preview_url: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80',
+      videoUrl: '',
+      headline: 'Start Selling Worldwide with Shopify — Free Trial',
+      body: 'Launch your online store in minutes with built-in checkout, POS, and marketing automation.',
+      caption: 'shopify.com',
+      hook: 'Launch your online store in minutes with built-in checkout',
+      cta_text: 'Start Free Trial', link_url: 'https://shopify.com', destinationUrl: 'https://shopify.com',
+      canonicalUrl: 'https://adstransparency.google.com/advertiser/AR1122334455/creative/CR990011223344',
+      start_date: '2025-12-01T00:00:00.000Z', end_date: null, is_active: true,
+      active_days: 92, duration_formatted: '92 days (3 mos)', duration_short: '92d'
+    },
+    {
+      source: 'google', channel: 'Google Ads',
+      ad_archive_id: 'CR990011223345', id: 'CR990011223345',
+      page_name: 'HubSpot', page_id: 'AR5566778899',
+      domain: 'hubspot.com', instagram_actor: 'hubspot.com',
+      facebook_page_url: 'https://adstransparency.google.com/advertiser/AR5566778899',
+      format: 'Text', mediaType: 'text',
+      dimensions: { width: 1080, height: 1080 }, dimension_str: 'Text Search',
+      aspect_ratio: '1:1', aspect_label: 'Search Text Ad',
+      platforms: ['google'],
+      thumbnailUrl: '', preview_url: '', videoUrl: '',
+      headline: 'HubSpot CRM Platform — Grow Better with AI',
+      body: 'Free CRM, marketing automation, and sales pipeline tracking built for scaling teams.',
+      caption: 'hubspot.com',
+      hook: 'HubSpot CRM Platform — Grow Better with AI',
+      cta_text: 'Get Started Free', link_url: 'https://hubspot.com', destinationUrl: 'https://hubspot.com',
+      canonicalUrl: 'https://adstransparency.google.com/advertiser/AR5566778899/creative/CR990011223345',
+      start_date: '2026-01-10T00:00:00.000Z', end_date: null, is_active: true,
+      active_days: 52, duration_formatted: '52 days', duration_short: '52d'
     }
   ];
 
@@ -430,6 +474,7 @@
   // Master Filter & Grouping Engine
   function applyFilters() {
     activeFilters.search = elSearchInput.value.trim().toLowerCase();
+    activeFilters.source = elFilterSource ? elFilterSource.value : '';
     activeFilters.brand = elFilterBrand.value;
     activeFilters.ig = elFilterIg.value;
     activeFilters.fb = elFilterFb.value;
@@ -457,9 +502,15 @@
     }
 
     filteredAds = allAds.filter(ad => {
+      // 0. Channel / Source Filter (Meta vs Google)
+      const adSource = ad.source || 'meta';
+      if (activeFilters.source && adSource !== activeFilters.source) {
+        return false;
+      }
+
       // 1. Text Search
       if (activeFilters.search) {
-        const text = `${ad.page_name} ${ad.headline} ${ad.body} ${ad.hook} ${ad.cta_text} ${ad.id} ${ad.instagram_actor}`.toLowerCase();
+        const text = `${ad.page_name} ${ad.headline} ${ad.body} ${ad.hook} ${ad.cta_text} ${ad.id} ${ad.instagram_actor} ${ad.domain || ''}`.toLowerCase();
         if (!text.includes(activeFilters.search)) return false;
       }
 
@@ -576,6 +627,7 @@
   function renderActivePills() {
     const pills = [];
 
+    if (activeFilters.source) pills.push({ key: 'source', label: `Channel: ${activeFilters.source === 'google' ? 'Google Ads' : 'Meta Ads'}` });
     if (activeFilters.brand) pills.push({ key: 'brand', label: `Brand: ${activeFilters.brand}` });
     if (activeFilters.ig) pills.push({ key: 'ig', label: `IG: ${activeFilters.ig}` });
     if (activeFilters.fb) pills.push({ key: 'fb', label: `FB: ${activeFilters.fb}` });
@@ -606,6 +658,7 @@
     elPillsList.querySelectorAll('[data-remove]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.remove;
+        if (key === 'source' && elFilterSource) elFilterSource.value = '';
         if (key === 'brand') elFilterBrand.value = '';
         if (key === 'ig') elFilterIg.value = '';
         if (key === 'fb') elFilterFb.value = '';
@@ -631,9 +684,13 @@
       elOrbitContainer.style.display = 'block';
       if (!orbitalInstance) {
         orbitalInstance = new OrbitalSphere(elOrbitContainer, {
-          onTileClick: (ad) => openDrawer(ad)
+          coreTheme: 'cobalt',
+          accentColor: '#3B82F6',
+          onTileClick: (ad) => openDrawer(ad),
+          onCoreClick: () => elBtnFinishSort.click()
         });
       }
+      orbitalInstance.measure();
       orbitalInstance.setAds(filteredAds);
       return;
     }
@@ -660,6 +717,7 @@
       const groups = new Map();
       filteredAds.forEach(ad => {
         let key = 'Other';
+        if (activeFilters.groupBy === 'channel') key = ad.source === 'google' ? '🔵 Google Ads Transparency' : '🟦 Meta Ads Library';
         if (activeFilters.groupBy === 'brand') key = ad.page_name || 'Unknown Brand';
         if (activeFilters.groupBy === 'format') key = ad.format || 'Unknown Format';
         if (activeFilters.groupBy === 'platform') key = (ad.platforms && ad.platforms[0]) ? ad.platforms[0].toUpperCase() : 'General';
@@ -712,6 +770,8 @@
 
     const isVideo = ad.format === 'Video';
     const isCarousel = ad.format === 'Carousel';
+    const isText = ad.format === 'Text';
+    const isGoogle = ad.source === 'google';
 
     const thumbHtml = thumbUrl ? `
       <div style="position: relative; width: 100%; height: 100%;">
@@ -719,7 +779,11 @@
         ${isVideo ? `<span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px);">▶ Video</span>` : ''}
         ${isCarousel ? `<span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px);">❐ Carousel</span>` : ''}
       </div>
-    ` : `<div style="color: #6B7280; font-size: 13px; display: flex; align-items: center; justify-content: center; height: 100%;">No Visual Preview</div>`;
+    ` : `<div style="color: #E2E8F0; font-size: 12.5px; display: flex; flex-direction: column; justify-content: center; padding: 16px; height: 100%; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); box-sizing: border-box;">
+          <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #38bdf8; font-weight: 700; margin-bottom: 6px;">${isGoogle ? (isText ? 'Google Search Text Ad' : 'Google Display / Video') : 'Creative Preview'}</span>
+          <strong style="font-size: 13px; color: #fff; margin-bottom: 6px;">${ad.headline || ad.hook || ad.page_name || ''}</strong>
+          <span style="font-size: 11.5px; color: #94a3b8; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;">${ad.body || ad.domain || ''}</span>
+        </div>`;
 
     card.innerHTML = `
       <div class="ad-thumb-box">
@@ -727,7 +791,7 @@
         <div class="card-duration-badge ${isWinning ? 'winning' : ''}">
           ${isWinning ? '🔥 ' : '⏱ '}${ad.duration_short || `${days}d`} Active
         </div>
-        <div class="card-format-tag">${ad.format} • ${ad.aspect_ratio || '1:1'}</div>
+        <div class="card-format-tag">${isGoogle ? 'Google' : 'Meta'} • ${ad.format} • ${ad.aspect_ratio || '1:1'}</div>
       </div>
       <div class="ad-info-box">
         <div class="ad-brand-row" style="display: flex; align-items: center; gap: 8px;">
@@ -831,13 +895,13 @@
     `).join('');
 
     // Accounts
-    elDrawerIgAccount.textContent = ad.instagram_actor || 'Not Linked';
+    elDrawerIgAccount.textContent = ad.instagram_actor || ad.domain || 'Not Linked';
     if (ad.facebook_page_url) {
       elDrawerFbPage.href = ad.facebook_page_url;
-      elDrawerFbPage.textContent = ad.page_name;
+      elDrawerFbPage.textContent = ad.source === 'google' ? `${ad.page_name} (Google Advertiser)` : ad.page_name;
     } else {
       elDrawerFbPage.textContent = ad.page_name;
-      elDrawerFbPage.href = `https://facebook.com/${ad.page_id || ''}`;
+      elDrawerFbPage.href = ad.advertiser_url || `https://facebook.com/${ad.page_id || ''}`;
     }
 
     // Dates
@@ -897,6 +961,7 @@
     }
 
     elDrawerLive.href = ad.canonicalUrl || `https://www.facebook.com/ads/library/?id=${ad.id}`;
+    elDrawerLive.textContent = ad.source === 'google' ? '↗ View in Google Ads Transparency' : '↗ View in Meta Ad Library';
   }
 
   function closeDrawer() {
@@ -911,6 +976,7 @@
     elSearchInput.addEventListener('input', applyFilters);
 
     // Filters
+    if (elFilterSource) elFilterSource.addEventListener('change', applyFilters);
     elFilterBrand.addEventListener('change', applyFilters);
     elFilterIg.addEventListener('change', applyFilters);
     elFilterFb.addEventListener('change', applyFilters);
@@ -937,6 +1003,7 @@
     // Clear Filters Button
     elBtnClearFilters.addEventListener('click', () => {
       elSearchInput.value = '';
+      if (elFilterSource) elFilterSource.value = '';
       elFilterBrand.value = '';
       elFilterIg.value = '';
       elFilterFb.value = '';
@@ -982,7 +1049,11 @@
       orbitalInstance.flyToSort(() => {
         elBtnFinishSort.disabled = false;
         elBtnFinishSort.textContent = '✨ Finish & Sort Piles';
-        elViewGrid.click(); // switch back to organized grid
+        if (elGroupBy.value === 'none') {
+          elGroupBy.value = 'brand';
+          activeFilters.groupBy = 'brand';
+        }
+        elViewGrid.click(); // switch back to organized shelves
       });
     });
 
@@ -1013,9 +1084,8 @@
     });
     elBtnConfirmReset.addEventListener('click', async () => {
       elResetModal.close();
-      await AdDB.clear();
+      await AdDB.clearAll();
       chrome.storage.local.remove(['ad_library_items']);
-      chrome.runtime.sendMessage({ type: 'CLEAR_STORED_ADS' });
       chrome.runtime.sendMessage({ type: 'ss:clear' });
       allAds = [];
       filteredAds = [];
@@ -1091,11 +1161,20 @@
     });
 
     // Runtime Listener for background broadcasts
-    chrome.runtime.onMessage.addListener((msg) => {
+    chrome.runtime.onMessage.addListener(async (msg) => {
       if (msg.type === 'ss:library-updated' || msg.type === 'ADSORTED_DATA_UPDATED') {
-        reloadData();
+        if (msg.total === 0) {
+          await AdDB.clearAll();
+          allAds = [];
+          filteredAds = [];
+          populateFilterDropdowns();
+          applyFilters();
+        } else {
+          reloadData();
+        }
       }
       if (msg.type === 'ss:reset-session') {
+        await AdDB.clearAll();
         allAds = [];
         filteredAds = [];
         populateFilterDropdowns();

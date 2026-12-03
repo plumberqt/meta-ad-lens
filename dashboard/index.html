@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AdSorted — Meta Ads Library Intelligence & CRM Segmentation</title>
+  <title>AdSorted — Meta &amp; Google Ads Intelligence &amp; CRM Segmentation</title>
   <link rel="stylesheet" href="dashboard.css">
   <link rel="icon" type="image/png" href="../icons/icon-32.png">
 </head>
@@ -19,7 +19,7 @@
           <span class="brand-dot"></span>
           AdSorted
         </h1>
-        <span class="brand-tagline">Meta Ads Intelligence &amp; Swipefile CRM</span>
+        <span class="brand-tagline">Meta &amp; Google Ads Intelligence &amp; Swipefile CRM</span>
       </div>
 
       <div class="header-actions">
@@ -78,12 +78,18 @@
             placeholder="Search brands, headline, copy hook, CTA, or Ad ID…">
         </div>
 
+        <select id="filter-source" class="filter-select" title="Filter by Ad Channel (Meta / Google)">
+          <option value="">All Channels (Meta + Google)</option>
+          <option value="meta">Meta Ads Library</option>
+          <option value="google">Google Ads Transparency</option>
+        </select>
+
         <select id="filter-brand" class="filter-select brand-select" title="Filter by Brand / Advertiser">
           <option value="">All Brands / Advertisers</option>
         </select>
 
-        <select id="filter-ig" class="filter-select" title="Filter by Instagram Account">
-          <option value="">All Instagram Accounts</option>
+        <select id="filter-ig" class="filter-select" title="Filter by Instagram Account or Domain">
+          <option value="">All IG Accounts / Domains</option>
         </select>
 
         <select id="filter-fb" class="filter-select" title="Filter by Facebook Page">
@@ -94,6 +100,8 @@
           <option value="">All Delivery Platforms</option>
           <option value="instagram">Instagram</option>
           <option value="facebook">Facebook</option>
+          <option value="google">Google Search / Display</option>
+          <option value="youtube">YouTube</option>
           <option value="whatsapp">WhatsApp</option>
           <option value="audience_network">Audience Network</option>
           <option value="multi">Multi-Platform (Omnichannel)</option>
@@ -107,6 +115,7 @@
           <option value="Video">Video Creatives (▶)</option>
           <option value="Image">Single Image (▢)</option>
           <option value="Carousel">Carousel / Multi-Card (❐)</option>
+          <option value="Text">Text / Search Ad (Aa)</option>
           <option value="DCO">Multiple Versions (DCO)</option>
         </select>
 
@@ -178,6 +187,7 @@
           <label style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Group By:</label>
           <select id="group-by" class="filter-select">
             <option value="none">None (Flat List)</option>
+            <option value="channel">Group by Channel (Meta / Google)</option>
             <option value="brand">Group by Brand / Advertiser</option>
             <option value="format">Group by Format</option>
             <option value="duration">Group by Duration Tier</option>
@@ -231,9 +241,12 @@
           AdSorted's floating widget will automatically capture ads with full creative dimensions, copy hooks, and
           platforms.
         </p>
-        <div style="display: flex; gap: 12px; justify-content: center;">
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
           <a href="https://www.facebook.com/ads/library/" target="_blank" class="btn btn-primary">
             <span>Open Meta Ads Library</span>
+          </a>
+          <a href="https://adstransparency.google.com/" target="_blank" class="btn">
+            <span>Open Google Ads Transparency</span>
           </a>
           <button class="btn" id="btn-empty-sample">Load Demo Brand Dataset</button>
         </div>
